@@ -2,7 +2,7 @@
 # 说明：直接安装 npm 预编译包，不从源码构建（源码需要 node>=24.9 + pnpm 完整构建，太重）
 FROM node:24-alpine
 
-RUN npm install -g @deepseek-ai/dsh@latest && npm cache clean --force
+RUN npm install -g @deepseek-ai/dsh@latest --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,protobufjs && npm cache clean --force
 
 WORKDIR /app
 COPY entrypoint.sh /app/entrypoint.sh
