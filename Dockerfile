@@ -15,4 +15,4 @@ VOLUME ["/data"]
 
 EXPOSE 8080
 
-CMD ["/app/entrypoint.sh"]
+CMD ["sh", "-c", "export BIND_IP=0.0.0.0 && ""/app/entrypoint.sh"]
